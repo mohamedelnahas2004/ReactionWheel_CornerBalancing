@@ -446,11 +446,11 @@ $$
 The normalized inputs are:
 
 $$
-E=\operatorname{clip}(S_e e_\theta,-1,1)
+E=\min\left(1,\max\left(-1,S_e e_\theta\right)\right)
 $$
 
 $$
-D=\operatorname{clip}(S_d e_{\dot{\theta}},-1,1)
+D=\min\left(1,\max\left(-1,S_d e_{\dot{\theta}}\right)\right)
 $$
 
 ### 5.2 Controller Output
