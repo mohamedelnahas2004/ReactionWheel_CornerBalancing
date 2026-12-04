@@ -1,7 +1,5 @@
 # MATLAB implementation guide — from first launch to experiments
 
-This guide assumes the project folder has been extracted to a normal writable folder, for example `C:\Users\YourName\Documents\ReactionWheel_CornerBalancing`.
-
 ## Step 1 — Check MATLAB and available products
 
 1. Start MATLAB R2023b or newer.
