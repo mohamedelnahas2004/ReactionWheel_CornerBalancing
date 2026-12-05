@@ -6,7 +6,7 @@ Nonlinear 1D reaction-wheel balancing simulation using MATLAB, Simulink, Mamdani
 
 > An educational and engineering simulation project, not a hardware-certified design.
 
-![3D digital twin](Documentation/ReactionWheel_3D_DigitalTwin_preview.png)
+[![3D digital twin: the balancer rebalancing itself after a push](Documentation/ReactionWheel_3D_DigitalTwin_preview.png)](Documentation/ReactionWheel_3D_DigitalTwin.html)
 
 ## Overview
 
@@ -113,7 +113,11 @@ The square body rotates about its bottom corner. The reaction wheel remains insi
 
 `Documentation/ReactionWheel_3D_DigitalTwin.html` is a self-contained browser page (three.js) that renders the balancer as a 3D scene and runs a live simulation next to it. It balances itself when it opens. You can grab the frame with the mouse, push it, and release it: the controller then rebalances the body.
 
-**How to open it:** download the file and open it in a browser, or serve the `Documentation/` folder with GitHub Pages. GitHub does not execute HTML files inside the repository viewer. The page needs internet access to load three.js and a web font from a CDN.
+[![Preview of the 3D digital twin](Documentation/ReactionWheel_3D_DigitalTwin_preview.png)](Documentation/ReactionWheel_3D_DigitalTwin.html)
+
+*Preview rendered from the page itself, with a Kick applied at 1.5 s. Click the image to open the HTML file.*
+
+**How to open it:** download the file and open it in a browser, or serve the `Documentation/` folder with GitHub Pages. To run it straight from the repository, open `https://htmlpreview.github.io/?https://github.com/<user>/<repo>/blob/main/Documentation/ReactionWheel_3D_DigitalTwin.html` after replacing `<user>` and `<repo>`. GitHub does not execute HTML files inside the repository viewer. The page needs internet access to load three.js and a web font from a CDN.
 
 | Feature | Description |
 |---|---|
