@@ -105,9 +105,7 @@ The diagram below shows the integrated multi-rate signal flow. The supervisory l
 
 ### Mechanical concept
 
-The square body rotates about its bottom corner. The reaction wheel remains inside the frame and rotates relative to the body. The wheel center moves with the body; its absolute angular position is the sum of body angle and relative wheel angle.
-
-![Reaction-wheel mechanical schematic](Documentation/ReactionWheel_Mechanical_Schematic.svg)
+The square body rotates about its bottom corner. The reaction wheel remains inside the frame and rotates relative to the body. The wheel center moves with the body; its absolute angular position is the sum of body angle and relative wheel angle. The [interactive 3D digital twin](#interactive-3d-digital-twin) below shows this geometry with the torque and gravity overlays.
 
 ## Interactive 3D Digital Twin
 
@@ -408,7 +406,6 @@ ReactionWheel_CornerBalancing/
     ├── Mathematical_Model.md
     ├── Simulink_Architecture.md
     ├── Implementation_Guide.md
-    ├── ReactionWheel_Mechanical_Schematic.svg
     ├── Control_Architecture.svg
     ├── Control_Architecture_Pro.svg
     ├── ReactionWheel_3D_DigitalTwin.html
@@ -684,7 +681,6 @@ Additional project documentation is available in `Documentation/`:
 - [Mathematical Model and Sign Conventions](Documentation/Mathematical_Model.md)
 - [Simulink Architecture](Documentation/Simulink_Architecture.md)
 - [Implementation Guide](Documentation/Implementation_Guide.md)
-- [Mechanical Schematic](Documentation/ReactionWheel_Mechanical_Schematic.svg)
 - [Control Architecture, multi-rate block diagram](Documentation/Control_Architecture_Pro.svg)
 - [Interactive 3D Digital Twin](Documentation/ReactionWheel_3D_DigitalTwin.html)
 
