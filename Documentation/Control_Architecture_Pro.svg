@@ -1,0 +1,117 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="960" viewBox="0 0 1600 960" xmlns:c2pa="http://c2pa.org/manifest">
+<defs>
+<marker id="a" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L9 4.5L0 9z" fill="#1b2a3a"/></marker>
+<marker id="f" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L9 4.5L0 9z" fill="#0e7490"/></marker>
+<marker id="p" markerWidth="11" markerHeight="11" refX="10" refY="5.5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L11 5.5L0 11z" fill="#b45309"/></marker>
+<style>
+text{font-family:"Helvetica Neue",Helvetica,Arial,sans-serif;fill:#1b2a3a}
+.b{fill:#fff;stroke:#1b2a3a;stroke-width:1.6}
+.h{font-size:13.5px;font-weight:700;text-anchor:middle}
+.s{font-size:11px;fill:#4a5a6b;text-anchor:middle}
+.w{fill:none;stroke:#1b2a3a;stroke-width:1.8;marker-end:url(#a)}
+.fb{fill:none;stroke:#0e7490;stroke-width:1.8;stroke-dasharray:7 4;marker-end:url(#f)}
+.pw{fill:none;stroke:#b45309;stroke-width:3.2;marker-end:url(#p)}
+.g{font:italic 14px Georgia,"Times New Roman",serif;text-anchor:middle;paint-order:stroke;stroke:#fff;stroke-width:5px;stroke-linejoin:round}
+.dom{fill:#f4f6f8;stroke:#8a98a8;stroke-width:1.2;stroke-dasharray:6 4}
+.dl{font-size:11.5px;fill:#5b6b7c;font-style:italic}
+.eq{font:15px Georgia,"Times New Roman",serif}
+.pn{fill:#fff;stroke:#1b2a3a;stroke-width:1.2}
+.j{fill:#fff;stroke:#1b2a3a;stroke-width:1.8}
+.pm{font-size:14px;font-weight:700}
+.tg{fill:#1b2a3a}.tt{fill:#fff;font-size:11px;font-weight:700;text-anchor:middle}
+</style>
+</defs>
+<rect width="1600" height="960" fill="#fff"/>
+<text x="40" y="42" font-size="22" font-weight="700">Reaction-Wheel Corner Balancer: Control, FOC and Plant Signal Flow</text>
+<text x="40" y="64" font-size="13" fill="#4a5a6b">Multi-rate block diagram. Sign convention: θ clockwise-positive, θref = 0 rad (upright), ideal fixed corner pivot, 10 FOC updates per mechanical step.</text>
+
+<!-- rate domains -->
+<rect class="dom" x="64" y="98" width="576" height="160"/><text class="dl" x="76" y="116">Supervisory control, Ts = 1 ms</text>
+<rect class="dom" x="660" y="98" width="410" height="160"/><text class="dl" x="672" y="116">Current control and inverter, TsFOC = 100 µs</text>
+<rect class="dom" x="1085" y="98" width="475" height="160"/><text class="dl" x="1097" y="116">Electromechanical plant</text>
+
+<!-- main loop blocks -->
+<circle class="j" cx="110" cy="190" r="16"/><path d="M99 190H121M110 179V201" stroke="#1b2a3a" stroke-width="0"/>
+<text x="110" y="195" class="pm" text-anchor="middle" style="font-size:16px">Σ</text>
+<rect class="b" x="170" y="150" width="180" height="80" rx="2"/><text class="h" x="260" y="176">Controller bank</text><text class="s" x="260" y="196">Fuzzy PD · 49-rule Mamdani</text><text class="s" x="260" y="213">PID · LQR · Manual · Open loop</text>
+<rect class="b" x="400" y="150" width="200" height="80" rx="2"/><text class="h" x="500" y="176">Torque request limiter</text><text class="s" x="500" y="196">|τref| ≤ Tmax = 1.8 N·m</text><text class="s" x="500" y="213">outward torque off at 0.95 ωmax</text>
+<rect class="b" x="680" y="150" width="180" height="80" rx="2"/><text class="h" x="770" y="176">FOC current control</text><text class="s" x="770" y="196">id* = 0 · iq* = 2τ*/(3pψf)</text><text class="s" x="770" y="213">PI + decoupling (Detail A)</text>
+<rect class="b" x="910" y="150" width="140" height="80" rx="2"/><text class="h" x="980" y="176">Inverter</text><text class="s" x="980" y="196">averaged | switching</text><text class="s" x="980" y="213">|v| ≤ Vdc/√3 = 55.4 V</text>
+<rect class="b" x="1115" y="150" width="195" height="80" rx="2"/><text class="h" x="1212" y="176">PMSM dq model</text><text class="s" x="1212" y="196">Rs, Ld, Lq, ψf · p = 7</text><text class="s" x="1212" y="213">τe = 1.5p[ψf iq + (Ld−Lq) id iq]</text>
+<rect class="b" x="1350" y="150" width="190" height="80" rx="2"/><text class="h" x="1445" y="176">Nonlinear mechanics</text><text class="s" x="1445" y="196">square frame · corner pivot</text><text class="s" x="1445" y="213">wheel · gravity (Detail B)</text>
+<rect class="b" x="800" y="305" width="200" height="50" rx="2"/><text class="h" x="900" y="326">Sensor model</text><text class="s" x="900" y="343">measurement delay · noise</text>
+
+<!-- detail markers -->
+<circle class="tg" cx="860" cy="150" r="10"/><text class="tt" x="860" y="154">A</text>
+<circle class="tg" cx="1540" cy="150" r="10"/><text class="tt" x="1540" y="154">B</text>
+
+<!-- forward wires -->
+<path class="w" d="M40 190H94"/><text class="g" x="66" y="180">θref</text>
+<path class="w" d="M126 190H170"/><text class="g" x="148" y="180">e</text>
+<path class="w" d="M350 190H400"/><text class="g" x="375" y="180">τref</text>
+<path class="w" d="M600 190H680"/><text class="g" x="640" y="180">τ*</text>
+<path class="w" d="M860 190H910"/><text class="g" x="885" y="180">v*αβ</text>
+<path class="pw" d="M1050 190H1115"/><text class="g" x="1082" y="178">vabc</text>
+<path class="pw" d="M1310 190H1350"/><text class="g" x="1330" y="178">τm</text>
+<text x="92" y="177" font-size="13" font-weight="700">+</text><text x="122" y="222" font-size="15" font-weight="700">−</text>
+
+<!-- measurement feedback -->
+<path class="fb" d="M1445 230V330H1000"/><text class="g" x="1225" y="322">θ, θ̇, φ, φ̇</text>
+<path class="fb" d="M800 330H110V206"/><text class="g" x="520" y="322">θm, θ̇m</text>
+<circle cx="260" cy="330" r="3.5" fill="#0e7490"/><path class="fb" d="M260 330V230"/><text class="g" x="276" y="285" style="text-anchor:start">θ̇m</text>
+<path class="fb" d="M1212 230V285H770V230"/><text class="g" x="990" y="277">iabc · θe = pφ + θ0 · ωe = pφ̇</text>
+
+<!-- Detail A -->
+<rect class="pn" x="40" y="410" width="990" height="420"/>
+<text x="56" y="434" font-size="14.5" font-weight="700">Detail A: field-oriented current control, TsFOC = 100 µs</text>
+<path d="M40 446H1030" stroke="#1b2a3a" stroke-width="1"/>
+<rect class="b" x="90" y="500" width="160" height="80" rx="2"/><text class="h" x="170" y="526">Torque to current</text><text class="s" x="170" y="546">iq* = 2τ* / (3pψf)</text><text class="s" x="170" y="563">id* = 0 · |i| ≤ Imax = 8 A</text>
+<circle class="j" cx="300" cy="540" r="16"/><text x="300" y="546" font-size="16" font-weight="700" text-anchor="middle">Σ</text>
+<rect class="b" x="350" y="500" width="160" height="80" rx="2"/><text class="h" x="430" y="526">PI current loops</text><text class="s" x="430" y="546">d and q axes</text><text class="s" x="430" y="563">back-calculation anti-windup</text>
+<circle class="j" cx="555" cy="540" r="16"/><text x="555" y="546" font-size="16" font-weight="700" text-anchor="middle">Σ</text>
+<rect class="b" x="600" y="500" width="140" height="80" rx="2"/><text class="h" x="670" y="526">Voltage limit</text><text class="s" x="670" y="546">|vdq| ≤ Vdc/√3</text><text class="s" x="670" y="563">vector clamp</text>
+<rect class="b" x="785" y="500" width="150" height="80" rx="2"/><text class="h" x="860" y="526">Inverse Park</text><text class="s" x="860" y="546">dq → αβ using θe</text>
+<path class="w" d="M56 540H90"/><text class="g" x="73" y="530">τ*</text>
+<path class="w" d="M250 540H284"/><text class="g" x="264" y="522">i*dq</text>
+<path class="w" d="M316 540H350"/><path class="w" d="M510 540H539"/><path class="w" d="M571 540H600"/>
+<path class="w" d="M740 540H785"/><text class="g" x="762" y="530">vdq</text>
+<path class="w" d="M935 540H1012"/><text class="g" x="974" y="530">v*αβ</text><text class="s" x="974" y="558">to inverter</text>
+<text x="272" y="524" font-size="13" font-weight="700">+</text><text x="312" y="575" font-size="15" font-weight="700">−</text>
+<text x="527" y="524" font-size="13" font-weight="700">+</text><text x="565" y="575" font-size="13" font-weight="700">+</text>
+<rect class="b" x="470" y="620" width="170" height="70" rx="2"/><text class="h" x="555" y="646">Decoupling</text><text class="s" x="555" y="664">−ωe Lq iq · ωe (Ld id + ψf)</text>
+<rect class="b" x="700" y="720" width="200" height="70" rx="2"/><text class="h" x="800" y="748">Clarke → Park</text><text class="s" x="800" y="767">iabc → idq using θe</text>
+<path class="fb" d="M1010 755H900"/><text class="g" x="955" y="745">iabc</text>
+<path class="fb" d="M700 755H300V556"/><text class="g" x="400" y="745">idq</text>
+<circle cx="520" cy="755" r="3.5" fill="#0e7490"/><path class="fb" d="M520 755V690"/>
+<path class="fb" d="M1010 655H640"/><text class="g" x="900" y="645">ωe</text>
+<path class="w" d="M555 620V556"/>
+<path class="fb" d="M1010 610H860V580"/><text class="g" x="935" y="600">θe</text>
+<text class="dl" x="1016" y="810" text-anchor="end">Measured currents and rotor angle come from the PMSM block.</text>
+
+<!-- Detail B -->
+<rect class="pn" x="1060" y="410" width="500" height="420"/>
+<text x="1076" y="434" font-size="14.5" font-weight="700">Detail B: nonlinear plant and numerics</text>
+<path d="M1060 446H1560" stroke="#1b2a3a" stroke-width="1"/>
+<text class="eq" x="1080" y="486">(J0 − Jw) θ̈ = M g l sin θ − bθ θ̇ − τm + bw φ̇</text>
+<text class="eq" x="1080" y="518">Jw (θ̈ + φ̈) = τm − bw φ̇</text>
+<text class="eq" x="1080" y="556">ωw,abs = θ̇ + φ̇</text>
+<text class="eq" x="1080" y="584">θe = p φ + θ0 , ωe = p φ̇</text>
+<text class="eq" x="1080" y="612">+τm acts on the wheel, −τm reacts on the body</text>
+<path d="M1080 640H1540" stroke="#c4ccd6" stroke-width="1"/>
+<text x="1080" y="666" font-size="12.5" font-weight="700">Numerics</text>
+<text x="1080" y="686" font-size="12.5" fill="#4a5a6b">Mechanics: fixed-step RK4, Ts = 1 ms</text>
+<text x="1080" y="705" font-size="12.5" fill="#4a5a6b">dq currents and PI loops: Euler, TsFOC = 100 µs</text>
+<text x="1080" y="735" font-size="12.5" font-weight="700">Limits</text>
+<text x="1080" y="755" font-size="12.5" fill="#4a5a6b">Tmax 1.8 N·m · Imax 8 A · ωmax 300 rad/s · Vdc 96 V</text>
+<text x="1080" y="785" font-size="12.5" font-weight="700">Defaults</text>
+<text x="1080" y="805" font-size="12.5" fill="#4a5a6b">M = 3 kg · l = 0.1414 m · J0 = 0.08 · Jw = 0.01 kg·m²</text>
+
+<!-- legend and title block -->
+<path d="M40 878H90" stroke="#1b2a3a" stroke-width="1.8" marker-end="url(#a)"/><text x="100" y="882" font-size="12">Control signal</text>
+<path d="M240 878H290" stroke="#0e7490" stroke-width="1.8" stroke-dasharray="7 4" marker-end="url(#f)"/><text x="300" y="882" font-size="12">Measurement feedback</text>
+<path d="M470 878H520" stroke="#b45309" stroke-width="3.2" marker-end="url(#p)"/><text x="530" y="882" font-size="12">Power and torque path</text>
+<text x="40" y="918" font-size="12" fill="#4a5a6b">One MATLAB engine drives offline runs, dashboard stepping and the Simulink S-function.</text>
+<rect class="pn" x="1180" y="860" width="380" height="70"/><path d="M1180 895H1560" stroke="#1b2a3a" stroke-width="1"/>
+<text x="1192" y="883" font-size="12.5" font-weight="700">Fig. 1 · Integrated signal flow · Rev A</text>
+<text x="1192" y="917" font-size="11.5" fill="#4a5a6b">Parameters are illustrative simulation values, not measurements.</text>
+<metadata><c2pa:manifest>AAAWgmp1bWIAAAAeanVtZGMycGEAEQAQgAAAqgA4m3EDYzJwYQAAABZcanVtYgAAAEdqdW1kYzJtYQARABCAAACqADibcQN1cm46YzJwYTpmNmRlMjllNC05NTc1LTQxMjUtYjNiMy1iZmRiZmU4YTY3YTQAAAADl2p1bWIAAAApanVtZGMyYXMAEQAQgAAAqgA4m3EDYzJwYS5hc3NlcnRpb25zAAAAALxqdW1iAAAARGp1bWRjYm9yABEAEIAAAKoAOJtxE2MycGEuaW5ncmVkaWVudC52MwAAAAAYYzJzaEEeGfUIFAKKky/j9atrqNAAAABwY2JvcqNpZGM6Zm9ybWF0bWltYWdlL3N2Zyt4bWxqaW5zdGFuY2VJRHgseG1wOmlpZDozNjk0NTk5OS1hNzgyLTQyNjYtYjlkZi1iMmY5NDk0ZWI3MmRscmVsYXRpb25zaGlwaHBhcmVudE9mAAAB4mp1bWIAAABBanVtZGNib3IAEQAQgAAAqgA4m3ETYzJwYS5hY3Rpb25zLnYyAAAAABhjMnNoANxd+ZQ5IENsskbofi7xWQAAAZljYm9yomdhY3Rpb25zgqJmYWN0aW9ua2MycGEub3BlbmVkanBhcmFtZXRlcnOha2luZ3JlZGllbnRzgaJjdXJseC1zZWxmI2p1bWJmPWMycGEuYXNzZXJ0aW9ucy9jMnBhLmluZ3JlZGllbnQudjNkaGFzaFggJYrcr1kbNbv6WdtA8+VTjIvHnkidqPE1i1HD5mscrTukZmFjdGlvbngdY29tLmFudGhyb3BpYy5jbGF1ZGUucHJvdmlkZWRqcGFyYW1ldGVyc6F4H2NvbS5hbnRocm9waWMub3JpZ2luLWNvbmZpZGVuY2VndW5rbm93bmtkZXNjcmlwdGlvbnhmQ2xhdWRlIHByb3ZpZGVkIHRoaXMgZmlsZSBhdCB0aGUgcmVxdWVzdCBvZiBhIHVzZXIgYW5kIG1heSBoYXZlIGNyZWF0ZWQgb3IgbW9kaWZpZWQgdGhlIGZpbGUgY29udGVudHMubXNvZnR3YXJlQWdlbnShZG5hbWVmQ2xhdWRlcmFsbEFjdGlvbnNJbmNsdWRlZPUAAADIanVtYgAAAEBqdW1kY2JvcgARABCAAACqADibcRNjMnBhLmhhc2guZGF0YQAAAAAYYzJzaJWTfBarZdhxsuKfbh3VCfUAAACAY2JvcqVjYWxnZnNoYTI1NmNwYWRMAAAAAAAAAAAAAAAAZGhhc2hYIKl15MD6POIE9Tx5zN5bnk7/U3LGTkIU8GeayQjwxitUZG5hbWVuanVtYmYgbWFuaWZlc3RqZXhjbHVzaW9uc4GiZXN0YXJ0GSvQZmxlbmd0aBkeBAAAAj5qdW1iAAAAJ2p1bWRjMmNsABEAEIAAAKoAOJtxA2MycGEuY2xhaW0udjIAAAACD2Nib3KlY2FsZ2ZzaGEyNTZpc2lnbmF0dXJleE1zZWxmI2p1bWJmPS9jMnBhL3VybjpjMnBhOmY2ZGUyOWU0LTk1NzUtNDEyNS1iM2IzLWJmZGJmZThhNjdhNC9jMnBhLnNpZ25hdHVyZWppbnN0YW5jZUlEeCx4bXA6aWlkOjVjMDczY2E2LTRjY2ItNDE2OC05ZjJhLTBmNzRhMjI4Nzg0Y3JjcmVhdGVkX2Fzc2VydGlvbnODomN1cmx4LXNlbGYjanVtYmY9YzJwYS5hc3NlcnRpb25zL2MycGEuaW5ncmVkaWVudC52M2RoYXNoWCAlityvWRs1u/pZ20Dz5VOMi8eeSJ2o8TWLUcPmaxytO6JjdXJseCpzZWxmI2p1bWJmPWMycGEuYXNzZXJ0aW9ucy9jMnBhLmFjdGlvbnMudjJkaGFzaFggbWNxLFfOMrTlwefML8NS5HXmIbcUk9IBdVWW6AgrlgyiY3VybHgpc2VsZiNqdW1iZj1jMnBhLmFzc2VydGlvbnMvYzJwYS5oYXNoLmRhdGFkaGFzaFggzSCb5Lq4MN9RjW6i+tAPkgHy+zfeXMs1PKQXUEq/c4p0Y2xhaW1fZ2VuZXJhdG9yX2luZm+jZG5hbWVvQW50aHJvcGljIEZpbGVzZ3ZlcnNpb25lMS4wLjBrc3BlY1ZlcnNpb25lMi40LjAAABA4anVtYgAAAChqdW1kYzJjcwARABCAAACqADibcQNjMnBhLnNpZ25hdHVyZQAAABAIY2JvctKEWQISogEmGCFZAgowggIGMIIBjaADAgECAhRA5aAK7sI50L64g/oGQgU9Z1UTADAKBggqhkjOPQQDAzBJMRcwFQYDVQQKEw5BbnRocm9waWMsIFBCQzEuMCwGA1UEAxMlQW50aHJvcGljIENvbnRlbnQgQ3JlZGVudGlhbHMgUm9vdCBDQTAeFw0yNjA4MDcxODQzNTZaFw0yODA4MDYxOTQzNTZaMEQxFzAVBgNVBAoTDkFudGhyb3BpYywgUEJDMSkwJwYDVQQDEyBBbnRocm9waWMgQ2xhdWRlIENvbnRlbnQgU2lnbmluZzBZMBMGByqGSM49AgEGCCqGSM49AwEHA0IABJh6CmvLUBgFFNU0vUKlOVtE6djd17L5SuwX0LemFisBM3dkd/3cyjxFA3Qo5S46fX0/ihY0VZ7mfb9KF703t5OjWDBWMA4GA1UdDwEB/wQEAwIHgDAVBgNVHSUEDjAMBgorBgEEAYPoXgIBMAwGA1UdEwEB/wQCMAAwHwYDVR0jBBgwFoAUzlHiBIFOZFsj+OPEz5o+nMHXXMIwCgYIKoZIzj0EAwMDZwAwZAIwMXMdFJ4BetLLVY7ORuE9noqbbAZOZn/aArXyTwFAZfKrPzxF2vPoJNf1+UCdg1XGAjBwX1zd9WGqYkqmL5SFqw1QySjr1zJfpJM9+1rdDwSPLMOPOjKuiXjoU/pUUeG9RwmhY3BhZFkNngAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAPZYQP0NDc36S8dnAMMrx4VcYkB7UF7hVZlO41gB8a3ERma/scifhlRsM5L4CTbYcqMVu45d0hreu/JB7zQXOrqIoR8=</c2pa:manifest></metadata></svg>
